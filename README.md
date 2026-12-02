@@ -31,7 +31,7 @@ Works for:
 pip install dmr-controller-group
 ```
 
-See the [installation guide](docs/pages/installation.rst) for uv and Poetry commands.
+See the [installation guide](https://dmr-controller-group.readthedocs.io/en/latest/pages/installation.html) for uv and Poetry commands.
 
 ## Example
 
@@ -156,7 +156,7 @@ Generated controllers inherit from the group and the selected base controller,
 including its settings, methods, and schema hooks. The group can define `handle_error`
 (sync) and `handle_async_error` (async); otherwise, the base controller's hooks are used.
 Declare custom base methods on the group for type checking when needed.
-See [configuration and error handling](docs/pages/configuration.rst) for details.
+See [configuration and error handling](https://dmr-controller-group.readthedocs.io/en/latest/pages/configuration.html) for details.
 
 ## Routing and OpenAPI
 
@@ -174,7 +174,7 @@ Paths are relative and use Django's `path()` syntax.
 > A group can combine `def` and `async def` handlers for different paths.
 
 Each `as_urls()` call creates independent controllers and URL patterns with stable class names.
-See the [routing rules](docs/pages/routing.rst) for details.
+See the [routing rules](https://dmr-controller-group.readthedocs.io/en/latest/pages/routing.html) for details.
 
 ## Documentation
 
