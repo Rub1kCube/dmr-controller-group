@@ -8,12 +8,35 @@ name = "dmr-controller-group"
 version = "0.0.1"
 description = "Route decorators for django-modern-rest controller methods"
 readme = "README.md"
-authors = [ { name = "Demin Vadim", email = "demin02vadim@gmail.com" } ]
 requires-python = ">=3.11"
+classifiers = [
+  "Environment :: Web Environment",
+  "Framework :: Django",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
 dependencies = [
   "django>=5,<6.2",
   "django-modern-rest>=0.17,<0.18",
 ]
+
+[[project.authors]]
+name = "Demin Vadim"
+email = "demin02vadim@gmail.com"
+
+[project.urls]
+Documentation = "https://dmr-controller-group.readthedocs.io/en/latest/"
+GitHub = "https://github.com/Rub1kCube/dmr-controller-group"
 
 
 [dependency-groups]
@@ -169,11 +192,10 @@ known_first_party = [ "dmr_controller_group" ]
 
 
 [tool.pyproject-fmt]
-generate_python_version_classifiers = false
 table_format = "long"
 sub_table_spacing = "\n"
 separate_root_table = "\n\n"
-expand_tables = [ "project.optional-dependencies" ]
+expand_tables = [ "project.authors", "project.optional-dependencies", "project.urls" ]
 collapse_tables = [ "project" ]
 
 
