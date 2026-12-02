@@ -1,0 +1,11 @@
+import importlib.metadata
+
+
+__all__ = ["__title__", "__version__"]
+
+_metadata = importlib.metadata.metadata("dmr_controller_group")
+
+__title__ = _metadata["Name"]
+"""Name of the project."""
+__version__ = _metadata["Version"]
+"""Version of the project."""

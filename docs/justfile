@@ -1,0 +1,29 @@
+# Sphinx documentation build and check commands
+
+set positional-arguments
+
+sphinxopts := env("SPHINXOPTS", "-W --keep-going")
+sourcedir := "."
+builddir := "_build"
+
+_default: (build 'html')
+
+[private]
+sphinx +targets:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for target in {{ targets }}; do
+      uv run python -m sphinx -M "$target" "{{ sourcedir }}" \
+        "{{ builddir }}" {{ sphinxopts }}
+    done
+
+# Build one or more Sphinx targets
+build +targets='html': (sphinx targets)
+
+# Build HTML from scratch, run examples, and check LLM artifacts
+check: (sphinx 'clean html doctest')
+    test -s "{{ builddir }}/html/llms.txt"
+    test -s "{{ builddir }}/html/index.md"
+
+# Check external resource links
+linkcheck: (sphinx 'clean linkcheck')

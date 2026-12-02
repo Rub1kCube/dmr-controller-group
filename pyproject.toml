@@ -1,0 +1,245 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = [ "hatchling" ]
+
+
+[project]
+name = "dmr-controller-group"
+version = "0.0.1"
+description = "Route decorators for django-modern-rest controller methods"
+readme = "README.md"
+authors = [ { name = "Demin Vadim", email = "demin02vadim@gmail.com" } ]
+requires-python = ">=3.11"
+dependencies = [
+  "django>=5,<6.2",
+  "django-modern-rest>=0.17,<0.18",
+]
+
+
+[dependency-groups]
+dev = [
+  { include-group = "lint" },
+  { include-group = "release" },
+  { include-group = "test" },
+  { include-group = "docs" },
+  { include-group = "typing" },
+]
+test = [
+  "django-modern-rest[pydantic]>=0.17,<0.18",
+  "pytest>=9.1.1",
+  "pytest-cov>=7",
+  "pytest-django",
+  "pytest-randomly>=5",
+  "pytest-sugar>=1.1.1",
+  "pytest-xdist>=3.8",
+]
+docs = [
+  "docutils>=0.22,<0.23",
+  "myst-parser>=5,<6",
+  "shibuya>=2026.1,<2027",
+  "sphinx>=9,<10",
+  "sphinx-autodoc-typehints>=3,<4",
+  "sphinx-contributors>=0.2,<0.4",
+  "sphinx-copybutton>=0.5,<0.6",
+  "sphinx-design>=0.7,<0.8",
+  "sphinx-iconify>=0.3,<0.4",
+  "sphinx-llm-friendly>=0.5,<0.8",
+  "sphinx-tabs>=3.5,<4",
+  "sphinxcontrib-mermaid>=2,<3",
+]
+lint = [
+  "deptry>=0.25.1,<0.26",
+  "prek>=0.6",
+  "ruff>=0.16.4",
+]
+release = [
+  "bump-my-version>=1.8.7",
+]
+typing = [
+  "django-stubs[compatible-mypy]",
+  "mypy>=2.4.1",
+  "pyright[nodejs]>=1.1.412",
+]
+
+
+[tool.hatch.build]
+targets.wheel.packages = [ "dmr_controller_group" ]
+targets.sdist.include = [
+  "dmr_controller_group",
+  "tests",
+  "docs",
+  "README.md",
+  "CONTRIBUTING.md",
+  "pyproject.toml",
+  "uv.lock"
+]
+
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+docstring-code-line-length = 88
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [ "ALL" ]
+ignore = [
+  "A003",    # flake8-builtins - class attribute {name} is shadowing a python builtin
+  "ANN401",  # flake8-annotations - Dynamically typed expressions (typing.Any) are disallowed
+  "B010",    # flake8-bugbear - do not call setattr with a constant attribute value
+  "COM812",  # conflict with formatter
+  "CPY001",  # missing-copyright-notice
+  "D100",    # pydocstyle - missing docstring in public module
+  "D101",    # pydocstyle - missing docstring in public class
+  "D102",    # pydocstyle - missing docstring in public method
+  "D103",    # pydocstyle - missing docstring in public function
+  "D104",    # pydocstyle - missing docstring in public package
+  "D105",    # pydocstyle - missing docstring in magic method
+  "D106",    # pydocstyle - missing docstring in public nested class
+  "D107",    # pydocstyle - missing docstring in __init__
+  "D202",    # pydocstyle - no blank lines allowed after function docstring
+  "D205",    # pydocstyle - 1 blank line required between summary line and description
+  "D212",    # Checks for docstring summary lines that are not positioned on the first physical line of the docstring.
+  "D415",    # pydocstyle - first line should end with a period, question mark, or exclamation point
+  "E501",    # pycodestyle line too long, handled by black
+  "FBT001",  # flake8-boolean-trap - Boolean-typed positional argument in function definition
+  "FBT002",  # flake8-boolean-trap - Boolean default positional argument in function definition
+  "ISC001",  # conflict with formatter
+  "N818",    # pep8-naming - exception name should be named with an Error suffix
+  "PLR0913", # Too many arguments in function definition
+  "RUF001",  # String contains ambiguous
+  "RUF002",  # ambiguous-unicode-character-docstring
+  "RUF003",  # comment contains ambiguous
+  "S311",    # flake8-bandit - Standard pseudo-random generators are not suitable for security/cryptographic purposes
+  "UP037",   # pyupgrade - removes quotes from type annotation
+  "UP046",
+]
+per-file-ignores."tests/**/*.*" = [
+  "A",
+  "ANN",
+  "ARG",
+  "ARG002",  # Investigate @guacs
+  "B",
+  "BLE",
+  "C901",
+  "D",
+  "DTZ",
+  "EM",
+  "FA",
+  "FBT",
+  "FBT",
+  "FIX",
+  "G",
+  "INP",
+  "N",
+  "PERF203", # Investigate @guacs
+  "PGH",
+  "PIE",
+  "PLR",
+  "PLR0913", # too many arguments
+  "PLW",
+  "PT",
+  "PT",
+  "PTH",
+  "RSE",
+  "RUF012",
+  "S",
+  "S101",
+  "SIM",
+  "SLF",
+  "TC",
+  "TD",
+  "TRY",
+]
+flake8-builtins.builtins-allowed-modules = [ "types" ]
+isort.combine-as-imports = true
+isort.force-single-line = false
+isort.known-third-party = [ "django" ]
+isort.lines-after-imports = 2
+isort.section-order = [ "future", "standard-library", "third-party", "first-party", "local-folder" ]
+isort.split-on-trailing-comma = true
+pydocstyle.convention = "google"
+
+
+[tool.deptry]
+# Django is a framework dependency; its direct imports are only used for typing.
+per_rule_ignores = { DEP002 = [ "django" ] }
+known_first_party = [ "dmr_controller_group" ]
+
+
+[tool.pyproject-fmt]
+generate_python_version_classifiers = false
+table_format = "long"
+sub_table_spacing = "\n"
+separate_root_table = "\n\n"
+expand_tables = [ "project.optional-dependencies" ]
+collapse_tables = [ "project" ]
+
+
+[tool.mypy]
+files = [ "." ]
+ignore_missing_imports = true
+warn_unreachable = true
+local_partial_types = true
+enable_error_code = [
+  "deprecated",
+  "explicit-override",
+  "ignore-without-code",
+  "mutable-override",
+  "possibly-undefined",
+  "redundant-expr",
+  "redundant-self",
+  "truthy-bool",
+  "truthy-iterable",
+  "unimported-reveal",
+  "unused-awaitable",
+]
+strict_bytes = true
+strict = true
+plugins = [ "mypy_django_plugin.main" ]
+
+
+[tool.pyright]
+venv = ".venv"
+venvPath = "."
+exclude = [ "**/.*", "**/__pycache__", "**/node_modules", ".venv" ]
+reportMissingImports = true
+
+
+[tool.django-stubs]
+django_settings_module = "tests.settings"
+
+
+[tool.pytest.ini_options]
+testpaths = [ "tests" ]
+pythonpath = [ "." ]
+norecursedirs = "*.egg .eggs dist build docs .tox .git __pycache__"
+python_files = [ "test_*.py" ]
+django_find_project = false
+DJANGO_SETTINGS_MODULE = "tests.settings"
+
+
+[tool.coverage.run]
+omit = [ "*/tests/*" ]
+
+[tool.coverage.report]
+exclude_lines = [
+  '\.\.\.',
+  "except ImportError as e:",
+  "except ImportError:",
+  "if TYPE_CHECKING:",
+  "pragma: no cover",
+]
+
+
+[tool.bumpversion]
+tag = true
+tag_name = "v{new_version}"
+tag_message = "Release {new_version}"
+commit = true
+message = "chore(release): bump {current_version} → {new_version}"
+pre_commit_hooks = [
+  "uv lock",
+  "git add uv.lock",
+]
